@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="30 dec 12.56">
+<meta name="version" content="30 dec 13.20">
 <meta name="robots" content="noindex">
 <title>Havsviken bokning – test</title>
 <meta name="claude:search" content="Clickable test version of a holiday apartment booking page in Swedish. Guests turn a 3D model of the houses, pick an apartment and dates, see the price, browse sample room photos and fill in a form. An admin view handles bookings, season opening dates, automatic messages, archiving and encryption. All bookings are made up. Booking calendar, reservation system prototype.">
@@ -428,13 +428,10 @@ const tg=prof([[-.6,0],[.72,0],[.72,1.32],[-.6,.92]],2.3,.04).rotateY(Math.PI/2)
 [[960,1236,.42,1],[1200,1141,.45,1],[640,1372,.42,-1]].forEach(([u,v,t,d])=>cars.push({x:U(u),y:.05,z:V(v)+d*1.1,t:t+(d<0?Math.PI:0),c:any(CC)}));
 const bildel=[[prof([[-1.1,.2],[1.08,.2],[1.14,.4],[1,.52],[.52,.58],[-1.02,.6],[-1.14,.46]],.92,.1),lack,'c',1],[prof([[-.98,.56],[.62,.56],[.18,.87],[-.72,.89]],.8,.07),pane,,1],[prof([[-.74,.86],[.2,.85],[.1,.92],[-.66,.93]],.76,.03),lack,'c'],...pair(z=>[bx(.06,.32,.02,-.22,.72,z),lack,'c'],.4),...[-.68,.7].flatMap(x=>pair(z=>[wh(.19,x,z),rubber],.41)),...[-.68,.7].flatMap(x=>pair(z=>[new THREE.CylinderGeometry(.1,.1,.02,10).rotateX(Math.PI/2).translate(x,.19,z),chrome],.5)),...pair(z=>[bx(.04,.09,.2,1.1,.42,z),lamp],.32),...pair(z=>[bx(.04,.09,.18,-1.12,.46,z),tail],.33)];fleet(cars,bildel);
 /* parkeringen: rader enligt flygfotot, bilarna på tvären mot raden. En bil per bokad lägenhet den veckan, plus grannar */
-{const pt=.42,P=(a,b)=>[U(815)+a*Math.cos(pt)+b*Math.sin(pt),V(1200)-a*Math.sin(pt)+b*Math.cos(pt)],plats=[],egen={},DX=1.8,T2=(a,b,d)=>{const q=P(a,b),w=P(a,b+d*.17);flat(.46,.08,q[0],.05,q[1],'#f4f4f0',pt);flat(.08,d?.34:.62,w[0],.052,w[1],'#f4f4f0',pt)};
-/* mittraden: en större ruta per lägenhet med numret målat, övriga rader är grannarnas */
-APT.forEach((q,k)=>{const a=-3.1+k*DX;egen[q.id]=[a,-2.45];const c2=document.createElement('canvas');c2.width=192;c2.height=128;const x=c2.getContext('2d');x.fillStyle=q.c;x.beginPath();x.moveTo(20,0);x.arcTo(192,0,192,128,20);x.arcTo(192,128,0,128,20);x.arcTo(0,128,0,0,20);x.arcTo(0,0,192,0,20);x.fill();x.fillStyle=q.t;x.font='800 104px "Albert Sans",system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(q.id,96,70);const tx=new THREE.CanvasTexture(c2);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=8;const m=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1),new THREE.MeshBasicMaterial({map:tx,transparent:true})),[X0,Z0]=P(a,-.68);m.rotation.order='YXZ';m.rotation.set(-Math.PI/2,pt,0);m.position.set(X0,.07,Z0);m.renderOrder=2;sc.add(m)});
-for(let k=0;k<=8;k++){T2(-3.1+(k-.5)*DX,-.02,0);T2(-3.1+(k-.5)*DX,-3.75,-1)}
-for(const[b,a0,n,w,e,d]of[[-6.35,1.5,6,1.35,-5,-1],[1.95,-3.1,9,1.5,3.3,1],[6.2,3.2,5,1.35,4.85,1]]){for(let k=0;k<=n;k++)T2(a0+(k-.5)*w,e,d);for(let k=0;k<n;k++)plats.push([a0+k*w,b])}
+{const pt=.42,P=(a,b)=>[U(815)+a*Math.cos(pt)+b*Math.sin(pt),V(1200)-a*Math.sin(pt)+b*Math.cos(pt)],plats=[],T2=(a,b,d)=>{const q=P(a,b),w=P(a,b+d*.17);flat(.46,.08,q[0],.05,q[1],'#f4f4f0',pt);flat(.08,d?.34:.62,w[0],.052,w[1],'#f4f4f0',pt)};
+for(const[b,a0,n,w,e,d]of[[-6.35,1.5,6,1.35,-5,-1],[-2.45,-3.1,10,1.5,-3.75,-1],[1.95,-3.1,9,1.5,3.3,1],[6.2,3.2,5,1.35,4.85,1]]){for(let k=0;k<=n;k++)T2(a0+(k-.5)*w,e,d);for(let k=0;k<n;k++)plats.push([a0+k*w,b])}
 const lag=[];fleet([...plats,...APT].map(()=>({x:0,z:0,t:0,c:'#fff'})),bildel,lag);
-park=(v,ids)=>{let q=v*7919%2147483647||1;const sl=()=>(q=(q*16807)%2147483647)/2147483647,w=wk(v)[0],gr=w>=25&&w<=33?11:w>=18&&w<=38?6:w>=12&&w<=41?4:2,ord=plats.map(x=>[sl(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,gr).concat(ids.map(i=>[...egen[i],A(i).c]));
+park=(v,ids)=>{let q=v*7919%2147483647||1;const sl=()=>(q=(q*16807)%2147483647)/2147483647,w=wk(v)[0],gr=w>=25&&w<=33?11:w>=18&&w<=38?6:w>=12&&w<=41?4:2,ord=plats.map(x=>[sl(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,gr+ids.length).map((p,i)=>i<ids.length?[...p,A(ids[i]).c]:p);
 const bil=ord.map(([a,b,fg])=>{const[x,z]=P(a+(sl()-.5)*.12,b+(sl()-.5)*.15);return{x,z,t:pt+(sl()<.5?1:-1)*Math.PI/2+(sl()-.5)*.05,c:fg||['#e9ebec','#e9ebec','#8f979c','#54606a','#2b2f33','#c9c2b2'][Math.floor(sl()*6)]}});
 for(const[I,ck]of lag){bil.forEach((o,i)=>{o3.position.set(o.x,.03,o.z);o3.rotation.y=o.t;o3.updateMatrix();I.setMatrixAt(i,o3.matrix);if(ck)I.setColorAt(i,lin(o[ck]))});I.count=bil.length;I.instanceMatrix.needsUpdate=true;if(I.instanceColor)I.instanceColor.needsUpdate=true}R.shadowMap.needsUpdate=true}}
 /* vitt spjälstaket nedanför altanerna, sedan alla reglar */
